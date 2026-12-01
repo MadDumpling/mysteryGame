@@ -46,7 +46,14 @@ createItem("me", PLAYER(), {
 
 createRoom("Bakerstreet", {
   alias:"Baker Street",
-  desc:"Holmes' rooms are brilliantly lit. His armchair, cigar case, gasogene and pink-tinted note wait beside the fire.",
+  desc:`
+  The rooms are brilliantly lit. Beside the fire stand Holmes's armchair,
+  the spirit case and the gasogene. Books and papers lie where they have
+  been abandoned during previous investigations. Through the blind you can
+  imagine the dark silhouette of Holmes pacing swiftly and eagerly, his
+  head sunk upon his chest and his hands clasped behind him, hot upon the
+  scent of some new problem.
+  `,
   north:new Exit("SerpentineAvenue"), east:new Exit("TheTemple"),
   scenery:[
     {alias:"fire", examine:"The fire burns low. Holmes prefers a room that encourages thought, not comfort."},
@@ -65,17 +72,36 @@ createRoom("SerpentineAvenue", {
 })
 createRoom("BrionyLodge", {
   alias:"Briony Lodge",
-  desc:"Irene Adler's bijou villa is neat, guarded, and deceptively ordinary. The sitting-room windows reach almost to the floor.",
+  desc:`
+  Briony Lodge is a bijou villa with a garden at the back, but built out
+  in front right up to the road. The large sitting-room occupies the right
+  side of the house and its long windows reach almost to the floor. The
+  place appears entirely respectable, yet somewhere inside lies a
+  photograph worth more to a king than a province.
+  `,
   west:new Exit("SerpentineAvenue"),
   scenery:[
     {alias:"bell-pull", examine:"The bell-pull hangs beside a sliding panel. The recess above it is just large enough for a cabinet photograph."},
-    {alias:"sitting-room windows", examine:"A child could open the old-fashioned fasteners. Holmes has noticed that already."},
-    {alias:"coach-house", examine:"From its roof the passage window might be reached, though climbing it would be conspicuous."},
+    {alias:"sitting-room windows", examine:`
+    The long windows stretch almost to the floor and are fitted with those
+    preposterous English window fasteners which, in Holmes's opinion, a
+    child could open.
+    `},
+    {alias:"coach-house", examine:`
+    Behind the house there is little of interest save that the passage
+    window could be reached from the top of the coach-house. Holmes examined
+    it closely and did not fail to notice the fact.
+    `},
   ],
 })
 createRoom("TheMews", {
   alias:"The Mews",
-  desc:"Horse boxes, harness, and gossip fill the mews. The ostlers know every carriage from the avenue.",
+  desc:`
+  The mews is alive with rubbing-down brushes, harness leather and stable
+  gossip. Ostlers move among the horse-boxes while cabmen exchange news
+  faster than any newspaper. A man who wins their confidence may learn
+  every habit of every resident on the avenue.
+  `,
   south:new Exit("SerpentineAvenue"),
   scenery:[
     {alias:"horses", examine:"Fine animals, restless before the evening drive."},
@@ -171,7 +197,12 @@ createItem("irene", NPC(true), {
 })
 createItem("king", NPC(false), {
   loc:"Bakerstreet", alias:"King of Bohemia", properName:true,
-  examine:"A giant of a man in a blue cloak, carrying himself with the anxious dignity of a king in disguise.",
+  examine:`
+  The visitor is a giant of a man, with the chest and limbs of a Hercules.
+  Heavy astrakhan bands decorate his coat, while a deep blue cloak lined
+  with flame-coloured silk falls from his shoulders. The impression is one
+  of barbaric wealth, immense power and barely controlled agitation.
+  `,
   talkto:function() {
     game.kingMet = true
     game.story.visitorArrived = true
@@ -216,7 +247,7 @@ createItem("godfrey", NPC(false), {
   },
   agenda:["caseClock:11:30", "jumpTo:BrionyLodge", "msg:Godfrey Norton arrives at Briony Lodge in a hansom cab.", "wait:1", "caseClock:11:45", "jumpTo:StMonicasChurch", "msg:Norton shouts for a cab to St. Monica's Church."],
 })
-createItem("ostler", NPC(false), {loc:"TheMews", alias:"ostler", talkto:"The ostler accepts a coin. \"Miss Adler drives out at five and returns sharp at seven. The lawyer calls daily.\""})
+createItem("ostler", NPC(false), {loc:"TheMews", alias:"ostler", talkto:"The ostler accepts a coin. According to the Serpentine Mews, Miss Adler is 'the daintiest thing under a bonnet on this planet.' \" She lives quietly, sings at concerts, drives out at five and returns sharp at seven for dinner. The lawyer calls daily.\""})
 createItem("clergyman", NPC(false), {loc:"StMonicasChurch", alias:"clergyman", talkto:"The clergyman sighs. \"A marriage licence had some informality. We still require a witness.\""})
 createItem("cabman", NPC(false), {loc:"SerpentineAvenue", alias:"cabman", talkto:"The cabman grins. \"A half-sovereign gets a man to the church in twenty minutes.\""})
 
@@ -482,7 +513,14 @@ new Cmd('StartFire', {
       game.story.cluesFound = Math.max(game.story.cluesFound, 5)
       game.story.holmesTrust = Math.min(100, game.story.holmesTrust + 15)
       w.photograph.hidden = false
-      msg("At Holmes's signal, smoke floods the sitting-room. Irene reveals the recess above the bell-pull, exposing the photograph.")
+      msg(`
+    Thick clouds of smoke curl through the room and out at the open window.
+    The cry of "Fire!" is instantly taken up by the crowd outside. Servants,
+    ostlers, gentlemen and maidservants join in the uproar. In the midst of
+    the confusion Irene Adler responds exactly as Holmes predicted. For one
+    brief instant her self-control gives way to instinct, and her hand moves
+    toward the recess above the bell-pull.
+    `)
       game.ending = "photo_revealed"
     }
     return world.SUCCESS
