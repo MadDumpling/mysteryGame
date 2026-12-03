@@ -3,6 +3,15 @@
 const CASE_START_MINUTES = 19 * 60
 const MINUTES_PER_DAY = 24 * 60
 
+const scrollPageToEnd = io.scrollToEnd
+io.scrollToEnd = function() {
+	if (settings.autoscroll) {
+		const output = document.getElementById("output")
+		if (output) output.scrollTop = output.scrollHeight
+	}
+	scrollPageToEnd()
+}
+
 function getCaseMinutes() {
 	return game.storyTime || 0
 }

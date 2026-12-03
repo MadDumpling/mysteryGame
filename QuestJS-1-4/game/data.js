@@ -444,7 +444,7 @@ new Cmd('AcceptCase', {
     game.story.act = 2
     game.story.phase = getCaseMinutes() >= 1020 ? "PLANNING" : "MORNING_INVESTIGATION"
     advanceToStoryTime(780)
-    game.story.objective = "Investigate the mews, observe Briony Lodge, and follow Norton or Irene."
+    game.story.objective = "Investigate the mews. Norton is expected later in the morning. Observe Briony Lodge and be ready to follow him when he appears."
     msg("Holmes accepts the commission. 'Call at three o'clock if you need me; we begin now.' The case advances to Day " + getCaseDay() + " at " + formatCaseTime() + ".")
     completeAct1Objective()
     return world.SUCCESS
