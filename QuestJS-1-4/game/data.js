@@ -542,8 +542,8 @@ new Cmd('DeclineCase', {
     game.story.phase = "OPENING"
     game.story.kingFavor -= 20
     supportHolmes(-15)
-    game.story.objective = "The case remains unresolved. Speak to Holmes to reconsider."
-    msg("The timeline settles into an alternate route: Watson declines active interference, Holmes expresses disappointment, and nothing further is arranged.")
+    game.story.objective = "Go home to your wife."
+    msg("Good job. You avoided work.")
     return world.SUCCESS
   },
 })
